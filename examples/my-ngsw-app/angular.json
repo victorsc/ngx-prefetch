@@ -33,7 +33,13 @@
               "src/favicon.ico",
               "src/assets",
               "src/manifest.webmanifest",
-              "src/prefetch.html"
+              "src/prefetch.html",
+              "src/prefetch-i18n.html",
+              "src/prefetch-fallback.html",
+              "src/prefetch-nocors.html",
+              "src/prefetch-statics.html",
+              "src/prefetch-dynamic.html",
+              { "glob": "**/*", "input": "src/dynamic-content", "output": "dynamic-content" }
             ],
             "styles": [
               "src/styles.scss"
@@ -116,6 +122,25 @@
           "builder": "@o3r/ngx-prefetch:run",
           "options": {
             "targetBuild": "my-ngsw-app:build:production"
+          }
+        },
+        "generate-prefetch-no-crossorigin": {
+          "builder": "@o3r/ngx-prefetch:run",
+          "options": {
+            "targetBuild": "my-ngsw-app:build:production",
+            "crossorigin": false
+          }
+        },
+        "generate-prefetch-with-fallback": {
+          "builder": "@o3r/ngx-prefetch:run",
+          "options": {
+            "targetBuild": "my-ngsw-app:build:production",
+            "fallbackLocalesMap": {
+              "en-AU": "en-GB",
+              "en": "en",
+              "fr": "fr",
+              "*": "en"
+            }
           }
         }
       }

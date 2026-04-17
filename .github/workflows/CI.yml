@@ -31,11 +31,11 @@ jobs:
         run: yarn test
       - name: Lint
         run: yarn lint
-      - name: Install, build and start demo app
+      - name: Install and build demo app
         run: |
           cd examples/my-ngsw-app
           npm ci
-          npm run start:prod:ci
+          npm run build:prod
       - name: End to End tests
         run: |
           cd examples/my-ngsw-app

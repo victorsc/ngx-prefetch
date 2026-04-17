@@ -16,6 +16,24 @@
           "/*.(eot|svg|cur|jpg|png|webp|gif|otf|ttf|woff|woff2|ani)"
         ]
       }
+    },
+    {
+      "name": "i18n",
+      "installMode": "prefetch",
+      "resources": {
+        "files": [
+          "/localizations/*.json"
+        ]
+      }
+    },
+    {
+      "name": "dynamic-content",
+      "installMode": "prefetch",
+      "resources": {
+        "files": [
+          "/dynamic-content/*.png"
+        ]
+      }
     }
   ]
 }
